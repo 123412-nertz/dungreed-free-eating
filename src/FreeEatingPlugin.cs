@@ -8,7 +8,7 @@ namespace DungreedFreeEating
     {
         public const string PluginGuid = "com.github.123412-nertz.dungreed.freeeating";
         public const string PluginName = "Dungreed Free Eating";
-        public const string PluginVersion = "1.0.0";
+        public const string PluginVersion = "1.1.0";
 
         private Harmony harmony;
 
@@ -16,7 +16,9 @@ namespace DungreedFreeEating
         {
             harmony = new Harmony(PluginGuid);
             harmony.PatchAll(typeof(EatFoodSatietyPatch));
-            Logger.LogInfo("Free Eating enabled: food no longer has a satiety limit.");
+            harmony.PatchAll(typeof(OvereatingSuppressionPatch));
+            Logger.LogInfo(
+                "Free Eating enabled: food is not limited by satiety and overeating debuffs are suppressed.");
         }
 
         private void OnDestroy()
